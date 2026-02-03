@@ -1,0 +1,20 @@
+# Keycloak for local/testing. Use with .env Keycloak vars (localhost:8080, realm master).
+# Start: docker compose up -d
+# Stop:  docker compose down
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.5.2
+    container_name: keycloak-task-management
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    command: start-dev
+    ports:
+      - "8080:8080"
+    # Optional: remove if your image has no curl. Wait ~60s after start before using.
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 45s
